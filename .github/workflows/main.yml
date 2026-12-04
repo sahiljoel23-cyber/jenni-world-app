@@ -1,0 +1,28 @@
+
+name: Build Jennifer Birthday App
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: List uploaded files
+        run: |
+          echo "Files in repository:"
+          ls -lah
+          find . -maxdepth 3 -type f
+
+      - name: Check ZIP file
+        run: |
+          ZIP=$(find . -maxdepth 2 -iname "*.zip" | head -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "ZIP file not found"
+            exit 1
+          fi
+          echo "Found project ZIP: $ZIP"
+          
